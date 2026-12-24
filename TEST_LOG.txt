@@ -1,0 +1,33 @@
+test_bad_provenance (test_checks.Checks.test_bad_provenance) ... ok
+test_ignored (test_checks.Checks.test_ignored) ... ok
+test_no_proxy (test_checks.Checks.test_no_proxy) ... ok
+test_noise (test_checks.Checks.test_noise) ... ok
+test_summary (test_checks.Checks.test_summary) ... ok
+test_adaptation_and_identity (test_project.Tests.test_adaptation_and_identity) ... ok
+test_cain (test_project.Tests.test_cain) ... ok
+test_contours (test_project.Tests.test_contours) ... ok
+Validated cases: 6
+Validated cases: 6
+{'epoch': 1, 'loss': 1.0331600308418274, 'val_subject_dice': 0.11594202898550725, 'best': 0.11594202898550725, 'stale': 0, 'lr_next': 0.0003}
+{'epoch': 2, 'loss': 1.0259115099906921, 'val_subject_dice': 0.11594202898550725, 'best': 0.11594202898550725, 'stale': 1, 'lr_next': 0.0003}
+{'epoch': 1, 'loss': 1.0331600308418274, 'val_subject_dice': 0.11594202898550725, 'best': 0.11594202898550725, 'stale': 0, 'lr_next': 0.0003}
+{'epoch': 2, 'loss': 1.0259115099906921, 'val_subject_dice': 0.11594202898550725, 'best': 0.11594202898550725, 'stale': 1, 'lr_next': 0.0003}
+test_cubs (test_project.Tests.test_cubs) ... ok
+test_entropy (test_project.Tests.test_entropy) ... ok
+test_geometry (test_project.Tests.test_geometry) ... ok
+test_leakage (test_project.Tests.test_leakage) ... ok
+test_metrics (test_project.Tests.test_metrics) ... ok
+test_nifti_roundtrip (test_project.Tests.test_nifti_roundtrip) ... skipped 'nibabel unavailable'
+test_odd_shapes (test_project.Tests.test_odd_shapes) ... ok
+Validated cases: 6
+Validated cases: 6
+Validated cases: 6
+{'epoch': 1, 'loss': 0.9529181122779846, 'val_subject_dice': 0.0, 'best': 0.0, 'stale': 0, 'lr_next': 0.0003}
+{'epoch': 2, 'loss': 0.8901253342628479, 'val_subject_dice': 0.0, 'best': 0.0, 'stale': 1, 'lr_next': 0.0003}
+test_segthy (test_project.Tests.test_segthy) ... ok
+test_variable_batch (test_project.Tests.test_variable_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.149s
+
+OK (skipped=1)

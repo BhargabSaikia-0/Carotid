@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carotid research console</title><link rel="stylesheet" href="/styles.css">
+<main><small>WESTERN &nbsp; / &nbsp; ULTRASOUND RESEARCH</small>
+<h1>Carotid segmentation</h1>
+<p>Choose a verified manifest. Review expert overlays before training. Reserve the test comparison for a locked model.</p>
+<select id="task" aria-label="Study"><option value="cubs">CUBS · 2D wall</option><option value="segthy">SegThy · 3D artery</option></select>
+<section id="controls"></section>
+<h2>Run log</h2><pre id="log">Connecting…</pre>
+<h2>Review outputs</h2><select id="files" aria-label="Output file"></select>
+<a id="open" target="_blank" hidden>Open original</a>
+<img id="panel" alt="Selected diagnostic panels" hidden><pre id="table" hidden></pre>
+<p>Research use only. A = baseline, B = Gaussian smoothing, C = CGBPE, D = smoothing + CGBPE.</p>
+</main><script src="/app.js"></script></html>

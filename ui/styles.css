@@ -1,0 +1,43 @@
+body{margin:0;background:#101c29;color:#eff6fa;font:16px/1.5 system-ui}
+main{margin:2.5vh auto 5vh;padding:0 clamp(12px,2.5vw,72px)}small,a{color:#6edccb;letter-spacing:.08em}
+h1{font-size:clamp(2rem,3vw,3.25rem);letter-spacing:-.05em;margin:.2em 0}
+h2{font-size:1.15rem}p{max-width:75ch;color:#b1c3d4}section{margin:1em 0}
+button,select,pre{background:#203347;color:inherit;border:1px solid #3c5368;border-radius:7px;padding:.8em}
+button,select{font:inherit;cursor:pointer;max-width:100%;margin:0 .45em .4em 0}
+button:hover{background:#6edccb;color:#102031}button:disabled{opacity:.5}
+pre{overflow:auto;max-height:33vh;min-height:5em;font:14px/1.5 monospace}
+img{max-width:100%;margin-top:1em}
+.views{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr) clamp(320px,23vw,460px);gap:16px}
+article,details{padding:0 18px 10px;background:#142638;border:1px solid #30495f;border-radius:14px}
+article p{font-size:.92rem}canvas{width:100%;background:#07111b;border-radius:8px;aspect-ratio:1.4;object-fit:contain}
+#image{cursor:crosshair;object-fit:fill;aspect-ratio:auto}
+summary{cursor:pointer;padding:16px 0 6px}input{accent-color:#58dfc6;vertical-align:middle}
+#angle{width:65%}#message{color:#9adee2}
+
+header,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+header{justify-content:space-between}
+.tools button,.tools select{margin:0}
+#message{margin:.4rem 0 1rem}
+article{min-width:0}
+canvas:not([hidden]){display:block;margin-bottom:14px}
+.metrics p:has(output){background:#0e1d2c;border-radius:9px;padding:14px;margin:12px 0}
+output{display:block;color:#eff6fa;margin-top:6px;font-variant-numeric:tabular-nums}
+#panel{width:100%}
+@media(max-width:1199px){
+ .views{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+ .metrics h2,.metrics p:last-child{grid-column:1/-1;margin-bottom:4px;max-width:none}
+}
+@media(max-width:760px){
+ .views{grid-template-columns:minmax(0,1fr)}
+ .metrics{display:block}
+ .tools{gap:10px}
+}
+.note,#band{display:block;margin-top:.55rem}
+.note{font-size:.84rem;color:#bed0df}
+#band{color:#a4d8ff}
+
+.flag{display:block;margin-top:.75rem;padding:.5rem .7rem;border-left:3px solid currentColor;border-radius:5px}
+.flag.below{color:#88e9bb;background:#133631}
+.flag.increased{color:#ffc16b;background:#392c20}
+.flag.review{color:#ffacac;background:#422431}

@@ -1,0 +1,11 @@
+const fs=require("node:fs"), assert=require("node:assert/strict"), vm=require("node:vm");
+const src=fs.readFileSync("ui/viewer.js","utf8");
+const classify=vm.runInNewContext(src.slice(src.indexOf("function lowerReference"),src.indexOf("function drawScan"))+";lowerReference");
+const run=(mean,peak)=>classify({mean,points:[[10,0,peak],[11,0,2*mean-peak]]},1);
+assert.equal(run(.90,1.5).level,"below");
+assert.equal(run(.91,1.5).level,"increased");
+assert.equal(run(.89,1.51).level,"review");
+assert.equal(run(1.1,1.6).level,"review");
+assert.equal(classify(null,.1),null);
+assert.equal(classify({mean:.9,points:[[3,4,19]]},.1).level,"below");
+assert.equal(classify({mean:.9,points:[[3,19,4]]},.1),null);

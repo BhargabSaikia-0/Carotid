@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carotid research console</title><link rel="stylesheet" href="/styles.css">
+<main><header><div><h1>Carotid wall viewer</h1></div><div class="tools">
+<label>Training scan &nbsp;<select id="scan"></select></label>
+<button id="reset">Auto detect</button>
+<label><input type="checkbox" checked id="overlay"> Show boundaries</label>
+</div></header>
+<p id="message" role="status">Loading CUBS scans…</p>
+<div class="views">
+<article><h2>2D ultrasound</h2>
+<canvas id="image" hidden></canvas>
+<p><b style="color:#ffb24e">Upper wall</b> &nbsp; <b style="color:#4be8ce">Lower wall</b></p>
+<p>Click inside the dark lumen to retry the automatic edges. The lower reference stays fixed. The dashed white line shows the lower lumen edge used for 3D.</p></article>
+<article><h2>3D lumen illustration</h2>
+<canvas id="model" width="840" height="600" hidden></canvas>
+<label>Rotate <input id="angle" type="range" min="-85" max="85" value="30"></label>
+<p>Assumes circular cross-sections between the two edges of this 2D scan. Actual depth and vessel shape are unknown.</p></article>
+<article class="metrics"><h2>Axial thickness estimates</h2>
+<p><b style="color:#ffb24e">Upper | experimental band</b><br><output id="upper"></output><span class="note">Ungraded | Boundaries need expert review</span></p>
+<p><b style="color:#4be8ce">Lower | expert IMT</b><br><output id="lower"></output>
+<span id="reading" aria-live="polite"></span>
+<span class="note">Research thresholds only. The mean uses a historical 0.90 mm reference. A peak above 1.50 mm prompts review for focal thickening. This check cannot confirm or exclude plaque.</span>
+<strong id="band" aria-live="polite"></strong>
+<span class="note" id="reference"></span>
+<span class="note">Scan comparison only. These groups do not indicate clinical risk or a normal range.</span></p>
+<p>Shaded bands show the measured columns. Values use vertical pixel spacing. The upper search spans 0.25-2 mm and excludes weak edges. It cannot confirm tissue identity. The lower result uses expert intima-media contours. Neither measures the full vessel wall.</p>
+</article>
+</div>
+<p>Research preview only. These estimates are never saved as training labels.</p>
+<details id="research"><summary>Advanced | Datasets, training and evaluation</summary>
+<p>Split assigns subjects once. Train fits a model. Resume continues from last.pt. Compare evaluates best.pt. None are needed for the viewer.</p>
+<select id="task" aria-label="Study"><option value="dual">CUBS | Reviewed dual walls</option><option value="cubs">CUBS | Expert lower wall only</option><option value="segthy">SegThy | 3D ultrasound volumes</option></select>
+<p id="dualHelp">Training proposals use a manual lower wall and an estimated upper wall. Prepare requires expert records in dual_wall/reviews.csv.</p>
+<p id="requirements"></p><section id="controls"></section>
+<h2>Run log</h2><pre id="log">Connecting.</pre>
+<h2>Review outputs</h2><select id="files" aria-label="Output file"></select>
+<a id="open" target="_blank" hidden>Open output</a>
+<img id="panel" alt="Selected diagnostic panels" hidden><pre id="table" hidden></pre>
+</details></main><script src="/app.js"></script><script src="/viewer.js"></script></html>
